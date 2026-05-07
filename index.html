@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+      <script>
+
+        function getComputerChoice() {
+          let computerChoice = Math.floor(Math.random() * 3) + 1; // 1: Rock, 2: Paper, 3: Scissors
+            if (computerChoice === 1) {
+              return 'Rock';
+            } else if (computerChoice === 2) {
+              return 'Paper';
+            } else {
+              return 'Scissors';
+            }
+        }
+
+        function getPlayerChoice() {
+          let playerChoice = prompt("Enter your choice (Rock, Paper, Scissors):").toLowerCase();
+          if (playerChoice == "rock") {
+            return 'Rock';
+          } else if (playerChoice == "paper") {
+            return 'Paper';
+          } else if (playerChoice == "scissors") {
+            return 'Scissors';
+          } else {
+            alert("Invalid choice. Please enter Rock, Paper, or Scissors.");
+            return getPlayerChoice();
+          }
+        }
+
+        
+        function playGame() {
+            humanScore = 0;
+            computerScore = 0;
+
+            function playRound(playerSelection, computerSelection) {
+                let normalizedPlayerSelection = playerSelection.toLowerCase();
+            if (normalizedPlayerSelection === computerSelection.toLowerCase()) {
+                return alert("It's a tie!");
+            } else if (
+                (normalizedPlayerSelection === 'rock' && computerSelection === 'scissors') ||
+                (normalizedPlayerSelection === 'paper' && computerSelection === 'rock') ||
+                (normalizedPlayerSelection === 'scissors' && computerSelection === 'paper')
+            ) {
+                humanScore++;
+                return alert(`You win! ${playerSelection} beats ${computerSelection}.`);
+            } else {
+                computerScore++;
+                return alert(`You lose! ${computerSelection} beats ${playerSelection}.`);
+            }
+            }
+          for (let i = 0; i < 5; i++) {
+            playRound(getPlayerChoice(), getComputerChoice());
+          }
+          alert(`Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+        }
+
+        playGame();
+      </script>  
+    </body>
+</html>
